@@ -1117,6 +1117,15 @@ function filterZones() {
 }
 
 function openZone(file) {
+	if (file.id === 99999) {
+    document.getElementById('zoneName').textContent = file.name;
+    document.getElementById('zoneId').textContent = file.id;
+    document.getElementById('zoneAuthor').textContent = "by " + file.author;
+    document.getElementById('zoneViewer').style.display = "block";
+    const iframe = document.getElementById('zoneFrame');
+    iframe.src = file.url;
+    return;
+}
     if (file.url.startsWith("http")) {
         window.open(file.url, "_blank");
     } else {
